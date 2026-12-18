@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jost";
+
+/*
+ * Dashboard: Overlay's palette. Promo page: the Aurora Mística "Gallery" look (--p-*).
+ * <html data-theme="light|dark"> picks the theme; a cookie remembers it.
+ */
+:root {
+  --canvas: #f4f4f6; --panel: #ffffff; --band: #f4f4f6; --line: #e9e9ed; --line-strong: #e3e3e8; --row: #f0f0f3;
+  --fg: #0e121b; --fg-secondary: #2e2f38; --muted: #5c5e70; --faint: #abacba;
+  --primary: #17171c; --primary-fg: #ffffff; --accent: #4329a6; --accent-text: #4329a6; --accent-soft: #eceaf6;
+  --chip: #e8e8ed; --input: #ffffff; --input-line: #d5d6de; --bar: #c7c8d1; --star: #b58a00;
+  --ok-bg: #e6f6f1; --ok-fg: #00684f; --warn-bg: #fff4d6; --warn-fg: #7a5a00; --danger-bg: #fdecec; --danger-fg: #b42323;
+  --info-bg: #e8f0fd; --info-fg: #1d5bbf;
+  --p-bg: #ffffff; --p-fg: #17171c; --p-muted: #5c5e70; --p-line: #e3e3e8; --p-track: #c7c8d1; --p-mark: #8f91a3; --p-soft: #f8f8f7;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --canvas: #08080a; --panel: #0f0f12; --band: #17171c; --line: #1f1f26; --line-strong: #2e2f38; --row: #1a1a20;
+  --fg: #ffffff; --fg-secondary: #e0e1e8; --muted: #9193a6; --faint: #5c5e70;
+  --primary: #e5e5e6; --primary-fg: #0e121b; --accent: #8e7fca; --accent-text: #b4a9db; --accent-soft: rgb(105 84 184 / 0.2);
+  --chip: #212128; --input: #17171c; --input-line: #2e2f38; --bar: #3a3b47; --star: #ffd646;
+  --ok-bg: rgb(0 168 136 / 0.18); --ok-fg: #4fe0bd; --warn-bg: rgb(255 214 70 / 0.15); --warn-fg: #ffd646;
+  --danger-bg: rgb(235 87 87 / 0.16); --danger-fg: #ff8a8a; --info-bg: rgb(66 80 228 / 0.22); --info-fg: #a9b0ff;
+  --p-bg: #0c0c0e; --p-fg: #f1f1f3; --p-muted: #9a9cae; --p-line: #26262c; --p-track: #3a3b47; --p-mark: #73758c; --p-soft: #131316;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", -apple-system, system-ui, sans-serif;
+  --font-display: "Jost Variable", "Jost", sans-serif;
+  --color-canvas: var(--canvas); --color-panel: var(--panel); --color-band: var(--band); --color-line: var(--line);
+  --color-line-strong: var(--line-strong); --color-row: var(--row); --color-fg: var(--fg); --color-fg-secondary: var(--fg-secondary);
+  --color-muted: var(--muted); --color-faint: var(--faint); --color-primary: var(--primary); --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent); --color-accent-text: var(--accent-text); --color-accent-soft: var(--accent-soft);
+  --color-chip: var(--chip); --color-input: var(--input); --color-input-line: var(--input-line); --color-bar: var(--bar); --color-star: var(--star);
+  --color-ok-bg: var(--ok-bg); --color-ok-fg: var(--ok-fg); --color-warn-bg: var(--warn-bg); --color-warn-fg: var(--warn-fg);
+  --color-danger-bg: var(--danger-bg); --color-danger-fg: var(--danger-fg); --color-info-bg: var(--info-bg); --color-info-fg: var(--info-fg);
+  --color-p-bg: var(--p-bg); --color-p-fg: var(--p-fg); --color-p-muted: var(--p-muted); --color-p-line: var(--p-line);
+  --color-p-track: var(--p-track); --color-p-mark: var(--p-mark); --color-p-soft: var(--p-soft);
+}
+
+html, body { min-height: 100%; }
+body {
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent-soft); }
+:focus-visible { outline: 2px solid color-mix(in oklab, var(--accent) 55%, transparent); outline-offset: 1px; }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Form controls of the dashboard. */
+.field { display: flex; flex-direction: column; gap: 6px; font-weight: 500; color: var(--fg-secondary); }
+.input {
+  height: 36px; width: 100%; box-sizing: border-box; border-radius: 9px; border: 1px solid var(--input-line);
+  background: var(--input); color: var(--fg); padding: 0 12px; font: inherit; font-weight: 400;
+}
+textarea.input { height: auto; padding: 9px 12px; line-height: 1.5; resize: vertical; }
+.input:focus { border-color: var(--accent); outline: none; }
+
+/* The promo page's own surface. */
+.promo { background: var(--p-bg); color: var(--p-fg); font-family: var(--font-display); font-weight: 300; font-size: 16px; }
+.promo-input {
+  border: 0; border-bottom: 1px solid var(--p-fg); background: transparent; color: var(--p-fg);
+  padding: 8px 0; font: inherit; font-size: 20px; width: 100%; border-radius: 0;
+}
+.promo-input:focus { outline: none; border-bottom-width: 2px; }
